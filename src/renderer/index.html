@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>Claude Code Installer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Screen 1: Welcome -->
+  <div id="screen-welcome" class="screen active">
+    <div class="logo">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+        <rect width="72" height="72" rx="16" fill="#D97706"/>
+        <path d="M20 36 C20 26, 26 20, 36 20 C46 20, 52 26, 52 36 C52 46, 46 52, 36 52 C26 52, 20 46, 20 36Z" stroke="white" stroke-width="3" fill="none"/>
+        <circle cx="30" cy="33" r="2.5" fill="white"/>
+        <circle cx="42" cy="33" r="2.5" fill="white"/>
+        <path d="M28 42 C30 46, 42 46, 44 42" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <h1>Claude Code Installer</h1>
+    <p class="subtitle">Install Claude Code with one click.<br>No technical knowledge required.</p>
+    <button id="btn-install" class="btn-primary">Install</button>
+    <p class="footnote">No admin privileges needed</p>
+  </div>
+
+  <!-- Screen 2: Installing -->
+  <div id="screen-installing" class="screen">
+    <h2>Installing Claude Code...</h2>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="progress-text" class="progress-text">Preparing...</p>
+    </div>
+
+    <div class="steps-list">
+      <div class="step-item" data-step="preflight">
+        <span class="step-icon">&#9711;</span>
+        <span class="step-label">Checking system requirements</span>
+      </div>
+      <div class="step-item" data-step="download">
+        <span class="step-icon">&#9711;</span>
+        <span class="step-label">Downloading Claude Code</span>
+      </div>
+      <div class="step-item" data-step="verify">
+        <span class="step-icon">&#9711;</span>
+        <span class="step-label">Verifying integrity</span>
+      </div>
+      <div class="step-item" data-step="install">
+        <span class="step-icon">&#9711;</span>
+        <span class="step-label">Installing</span>
+      </div>
+      <div class="step-item" data-step="shortcut">
+        <span class="step-icon">&#9711;</span>
+        <span class="step-label">Creating desktop shortcut</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 3: Complete -->
+  <div id="screen-complete" class="screen">
+    <div class="success-icon">&#10004;</div>
+    <h2>Installation Complete!</h2>
+    <p class="subtitle">Claude Code has been installed successfully.<br>A shortcut has been added to your desktop.</p>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="check-launch" checked>
+      <span>Launch Claude Code now</span>
+    </label>
+
+    <button id="btn-finish" class="btn-primary">Finish</button>
+  </div>
+
+  <!-- Error Screen -->
+  <div id="screen-error" class="screen">
+    <div class="error-icon">&#10006;</div>
+    <h2>Installation Error</h2>
+    <p id="error-message" class="error-message"></p>
+
+    <div class="error-actions">
+      <button id="btn-retry" class="btn-primary">Retry</button>
+      <button id="btn-copy-error" class="btn-secondary">Copy Error Details</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
